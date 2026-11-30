@@ -559,7 +559,7 @@ var MENU=[['মূল কার্যক্রম','#3b82f6',[['dash','grid','�
 function dl(){var h='';MENU.forEach(function(g){var it=g[2].filter(function(x){return !mq||(x[2]+' '+Lg(x[2])).toLowerCase().indexOf(mq.toLowerCase())>-1});if(!it.length)return;
 h+='<div style="display:flex;align-items:center;gap:8px;margin:16px 8px 6px;color:var(--mut);font-weight:700;font-size:15px"><span style="width:9px;height:9px;border-radius:50%;background:var(--gold)"></span>'+g[0]+'<span style="flex:1;height:1px;background:linear-gradient(90deg,var(--bd),transparent)"></span></div>'+it.map(function(x){var lk=!x[0],on=x[0]==view,col='var(--pri)';
 return '<div onclick="'+(lk?'toast(\'শীঘ্রই আসছে\')':'go(\''+x[0]+'\')')+'" style="display:flex;align-items:center;gap:14px;padding:'+(on?'10px 14px':'8px 14px')+';border-radius:20px;margin:2px 0;cursor:pointer;position:relative;'+(on?'background:color-mix(in srgb,'+col+' 10%,var(--card));font-weight:700;':'')+'">'+(on?'<i style="position:absolute;left:-12px;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:'+col+'"></i>':'')+'<span style="width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;'+(on?'background:linear-gradient(135deg,'+col+',color-mix(in srgb,'+col+' 65%,#000));color:#fff;box-shadow:0 6px 14px color-mix(in srgb,'+col+' 40%,transparent)':'background:color-mix(in srgb,'+col+' 13%,var(--card));color:'+col)+'">'+IC(x[1],22)+'</span><span style="flex:1;font-size:17px">'+Lg(x[2])+'</span>'+(lk?'<span style="color:#f59e0b;display:flex">'+IC('lock',20)+'</span>':on?'<span style="width:9px;height:9px;border-radius:50%;background:'+col+'"></span>':'')+'</div>'}).join('')});return h||'<div class="em">কিছু পাওয়া যায়নি</div>'}
-function drawer(o){var h='';if(o){mq='';h='<div class="ov" onclick="if(event.target==this)drawer(0)"><div class="dr"><div style="display:flex;align-items:center;gap:12px"><div style="position:relative;width:52px;height:52px;border-radius:16px;background:var(--card);box-shadow:0 4px 14px #0002;display:flex;align-items:center;justify-content:center;color:var(--pri);flex:none;overflow:hidden"><img src="icons/emblem.png" alt="" style="width:100%;height:100%;object-fit:cover" onerror="this.replaceWith(document.createTextNode(\'☪\'))">'+'<i style="position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border-radius:50%;background:#10b981;border:2px solid var(--card)"></i></div><span style="flex:1;min-width:0"><b style="font-size:22px;background:linear-gradient(90deg,#0f4c3a,#b8893a);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(S.shop)+'</b><small style="display:block;color:var(--mut);letter-spacing:1px;font-size:12px;margin:0">SMART BUSINESS · '+VER+'</small></span><button class="ib" onclick="drawer(0)" style="color:var(--mut)">'+IC('x',24)+'</button></div><div class="iw" style="margin:14px 0 0;border-radius:20px"><span style="color:var(--mut);display:flex">'+IC('search',20)+'</span><input placeholder="মেনু খুঁজুন..." oninput="mq=this.value;document.getElementById(\'ml\').innerHTML=dl()"></div><div id="ml">'+dl()+'</div></div></div>'}
+function drawer(o){var h='';if(o){mq='';h='<div class="ov" onclick="if(event.target==this)drawer(0)"><div class="dr"><div style="display:flex;align-items:center;gap:12px"><div style="position:relative;width:52px;height:52px;border-radius:16px;background:var(--card);box-shadow:0 4px 14px #0002;display:flex;align-items:center;justify-content:center;color:var(--pri);flex:none;overflow:hidden"><img src="icons/emblem.png" alt="" style="width:100%;height:100%;object-fit:cover" onerror="this.replaceWith(document.createTextNode(\'☪\'))">'+'<i style="position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border-radius:50%;background:#10b981;border:2px solid var(--card)"></i></div><span style="flex:1;min-width:0"><b style="font-size:22px;background:linear-gradient(90deg,#0f4c3a,#b8893a);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(S.shop)+'</b><small style="display:block;color:var(--mut);letter-spacing:1px;font-size:12px;margin:0">SMART BUSINESS · '+VER+'</small></span><button class="ib" onclick="drawer(0)" style="color:var(--mut)">'+IC('x',24)+'</button></div><div class="c" style="margin:12px 0 0;padding:8px 14px;border-radius:16px;line-height:1.5"><div style="font-size:13px"><span onclick="__elTap()" style="color:var(--mut);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent">অ্যাপ নির্মাতা</span> <b>যাকওয়ান আহমদ</b></div><small style="display:block;color:var(--mut);margin:0">যোগাযোগ: 01612418211</small></div><div class="iw" style="margin:10px 0 0;border-radius:20px"><span style="color:var(--mut);display:flex">'+IC('search',20)+'</span><input placeholder="মেনু খুঁজুন..." oninput="mq=this.value;document.getElementById(\'ml\').innerHTML=dl()"></div><div id="ml">'+dl()+'</div></div></div>'}
 document.getElementById('layer').innerHTML=h}
 function card(l,v,c){return '<div class="c"><small>'+l+'</small><b class="'+(c||'')+'">'+v+'</b></div>'}
 function card2(l,v,c,sub){return '<div class="c"><small>'+l+'</small><b class="'+(c||'')+'">'+v+'</b><small>'+(sub||'&nbsp;')+'</small></div>'}
@@ -945,6 +945,36 @@ window.editP=function(id){oE(id);var k=document.getElementById('ek1');if(k)k.pre
 window.saveEP=function(id){var b=document.getElementById('eb2');if(b)P(id).brand=b.value.trim();oS(id)};
 /* POS scan accepts auto SKU */
 window.scanAdd=function(c){c=String(c).trim();if(!c)return;var u=c.toUpperCase(),p=S.products.filter(function(x){return x.barcode==c||(!x.barcode&&sku(x)==u)})[0];if(!p){toast('এই বারকোডের পণ্য নেই');return}add(p.id);var e=document.getElementById('sc');if(e)e.textContent='🛒 '+bn(Object.keys(cart).length)+'টি পণ্য · '+money(ctotal());if(navigator.vibrate)navigator.vibrate(60)};
+
+/* ===== অ্যাপ নির্মাতা: এডিট অন/অফ লক ===== */
+var __elBy=false,__elN=0,__elT=0;
+window.__elOff=function(){return !!(window.S&&S.editOff)};
+window.__elErr=function(){toast('কোন ত্রুটি আছে')};
+var __elS0=window.save;
+window.save=function(q){
+if(q||__elBy||!__elOff())return __elS0.apply(this,arguments);
+S=load();
+setTimeout(function(){modal(0);__elErr();render()},0)};
+['addC','addCat','addE','addP','addPur','addSup','adjM','catM','delC','delCat','delE','delP','delSale','editC','editP','editSale','restock','collect','paySup','retM','pvOff','sell2'].forEach(function(n){
+var f=window[n];if(typeof f!=='function')return;
+window[n]=function(){if(__elOff()){__elErr();return}return f.apply(this,arguments)}});
+window.__elTap=function(){var n=Date.now();__elN=(n-__elT<2000)?__elN+1:1;__elT=n;
+if(__elN>=7){__elN=0;drawer(0);__elPage()}};
+window.__elSet=function(on){__elBy=true;try{S.editOff=!on;save()}finally{__elBy=false}__elPage();toast(on?'এডিট চালু হয়েছে':'এডিট বন্ধ হয়েছে')};
+window.__elPage=function(){
+var o=document.getElementById('elpg');if(o)o.remove();
+var off=__elOff();
+document.body.insertAdjacentHTML('beforeend','<div id="elpg" style="position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;padding:16px">'
++'<div style="display:flex;align-items:center;gap:10px;margin-bottom:18px"><b style="flex:1;font-size:20px">'+IC('lock',22)+' এডিট কন্ট্রোল</b><button class="ib" onclick="document.getElementById(\'elpg\').remove()" style="color:var(--mut)">'+IC('x',24)+'</button></div>'
++'<div class="c" style="padding:22px;border-radius:28px;text-align:center">'
++'<div style="font-size:15px;color:var(--mut)">এডিট সিস্টেম</div>'
++'<div onclick="__elSet('+(off?'true':'false')+')" style="margin:16px auto 10px;width:132px;height:64px;border-radius:99px;background:'+(off?'#e5384f':'#10b981')+';position:relative;cursor:pointer;transition:.2s;-webkit-tap-highlight-color:transparent">'
++'<span style="position:absolute;top:50%;transform:translateY(-50%);'+(off?'right:18px':'left:18px')+';color:#fff;font-weight:800;font-size:18px">'+(off?'অফ':'অন')+'</span>'
++'<i style="position:absolute;top:6px;'+(off?'left:6px':'left:74px')+';width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0004;transition:.2s"></i></div>'
++'<b style="font-size:17px;color:'+(off?'#e5384f':'#059669')+'">'+(off?'বন্ধ আছে':'চালু আছে')+'</b>'
++'<small style="display:block;color:var(--mut);margin-top:10px;line-height:1.6">'+(off?'পণ্য যোগ, এডিট, বিক্রি, খরচ, কাস্টমার — সব ধরনের পরিবর্তন বন্ধ। এডিট করতে গেলে "কোন ত্রুটি আছে" দেখাবে।':'সব ধরনের এডিট স্বাভাবিকভাবে চলবে।')+'</small>'
++(gd.on()?'':'<small style="display:block;color:#b45309;margin-top:10px;line-height:1.6">গুগল শিট সংযুক্ত না থাকলে এই লক শুধু এই ডিভাইসে কাজ করবে।</small>')
++'</div></div>')};
 render();
 requestAnimationFrame(function(){document.documentElement.classList.add('rdy')});
 })();
